@@ -385,6 +385,51 @@
   .valor-grande { font-family: 'Bricolage Grotesque', Figtree, system-ui, sans-serif; font-size: clamp(44px, 13vw, 72px); font-weight: 800; letter-spacing: -.035em; line-height: 1; color: var(--gold); margin: 8px 0 14px; }
   .valor-cond { color: var(--text); font-size: 15px; line-height: 1.5; }
   .valor-economia { color: var(--text); font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+
+  /* trilha se desenha, etapas surgem em sequência e viram check verde */
+  .passos::before { transform: scaleX(0); transform-origin: left center; transition: transform 1.3s cubic-bezier(.4,0,.2,1); }
+  .passos.ativo::before { transform: scaleX(1); }
+  .passos li { opacity: 0; transform: translateY(8px); transition: opacity .45s ease, transform .45s ease; }
+  .passos li.visivel { opacity: 1; transform: none; }
+  .passos li::before { transition: background .3s ease, border-color .3s ease, color .3s ease; }
+  .passos li.ok::before { content: "\2713"; background: #22c55e; border-color: #22c55e; color: #fff; font-weight: 700; }
+  @media (max-width: 600px) {
+    .passos::before { transform: scaleY(0); transform-origin: top center; }
+    .passos.ativo::before { transform: scaleY(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .passos::before { transition: none; }
+    .passos li { transition: none; }
+  }
+
+  /* movimento sutil: seções sobem ao entrar, cards se elevam no desktop, botão responde ao toque */
+  .glass.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+  .glass.reveal.visto { opacity: 1; transform: none; }
+  .btn { transition: transform .15s ease, box-shadow .3s ease, background .3s ease; }
+  .btn:active { transform: scale(.98); }
+  @media (hover: hover) {
+    .glass.visto:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, .18); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .glass.reveal, .glass.reveal.visto { opacity: 1; transform: none; transition: none; }
+    .btn { transition: none; }
+  }
+  @keyframes surgir { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
+  .glass.visto .valor-grande { animation: surgir .8s cubic-bezier(.2,.7,.2,1) .15s both; }
+  @media (prefers-reduced-motion: reduce) { .glass.visto .valor-grande { animation: none; } }
+
+  /* notificação de previsão de entrega, no topo da tela */
+  .popup { position: fixed; top: max(14px, env(safe-area-inset-top)); left: 50%; z-index: 200; width: min(420px, calc(100% - 28px));
+    transform: translate(-50%, -160%); opacity: 0; pointer-events: none; transition: transform .55s cubic-bezier(.2,.8,.2,1), opacity .4s ease; }
+  .popup.aberto { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+  .popup-card { position: relative; display: flex; gap: 12px; align-items: flex-start; padding: 14px 40px 14px 14px; border-radius: 18px;
+    background: rgba(28, 28, 30, .86); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 12px 40px rgba(0, 0, 0, .45); }
+  .popup-icone { flex: 0 0 36px; height: 36px; border-radius: 10px; background: var(--gold); display: grid; place-items: center; color: #0b0b0c; font-size: 18px; font-weight: 800; }
+  .popup-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .popup-texto { font-size: 14px; line-height: 1.45; color: var(--text); }
+  .popup-texto b { color: #fff; }
+  .popup-x { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border: none; border-radius: 50%; background: rgba(255, 255, 255, .08); color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -500,7 +545,7 @@
       <ol class="passos">
         <li><b>Você envia seus dados</b><span>Preencha o cadastro abaixo para elaborarmos o contrato.</span></li>
         <li><b>Elaboramos o pedido</b><span>Montamos o contrato com os dados enviados.</span></li>
-        <li><b>Enviamos as fotos das unidades</b><span>Você confere os containers antes de fechar.</span></li>
+        <li><b>Enviamos foto no carregamento</b><span>Como comprovação da embarcação.</span></li>
         <li><b>Enviamos os containers</b><span>Os containers são preparados para entrega.</span></li>
         <li><b>Você recebe e paga na entrega</b><span>O pagamento é feito na entrega.</span></li>
       </ol>
@@ -1052,5 +1097,93 @@
       requestAnimationFrame(passo);
     });
   </script>
+<script>
+  (function () {
+    const passos = document.querySelector('.passos');
+    if (!passos) return;
+    const itens = passos.querySelectorAll('li');
+    const sequencia = () => {
+      passos.classList.add('ativo');
+      itens.forEach((li, i) => {
+        setTimeout(() => li.classList.add('visivel'), 300 + i * 350);
+        setTimeout(() => li.classList.add('ok'), 300 + i * 350 + 500);
+      });
+    };
+    if (!('IntersectionObserver' in window)) { sequencia(); return; }
+    const io = new IntersectionObserver((entradas) => {
+      if (entradas[0].isIntersecting) { sequencia(); io.disconnect(); }
+    }, { threshold: .35 });
+    io.observe(passos);
+  })();
+</script>
+<script>
+  (function () {
+    const reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const secoes = document.querySelectorAll('#principal .glass');
+
+    if (reduz || !('IntersectionObserver' in window)) return;
+    secoes.forEach((s) => s.classList.add('reveal'));
+    const io = new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('visto');
+        io.unobserve(e.target);
+      });
+    }, { threshold: .15 });
+    secoes.forEach((s) => io.observe(s));
+  })();
+</script>
+<div class="popup" id="popup" role="status" aria-live="polite">
+  <div class="popup-card">
+    <div class="popup-icone" aria-hidden="true">&#10003;</div>
+    <div>
+      <div class="popup-eyebrow">Previsão de entrega</div>
+      <p class="popup-texto">Cadastrando sua compra hoje, você recebe sua unidade em <b id="popup-data"></b>. Previsão de chegada em <b id="popup-cidade"></b>, em 5 dias úteis.</p>
+    </div>
+    <button class="popup-x" id="popup-fechar" aria-label="Fechar">&times;</button>
+  </div>
+</div>
+<script>
+  (function () {
+    const popup = document.getElementById('popup');
+    const valorBloco = document.querySelector('.valor-bloco');
+    let mostrado = false;
+
+    const somarDiasUteis = (inicio, n) => {
+      const d = new Date(inicio);
+      let c = 0;
+      while (c < n) {
+        d.setDate(d.getDate() + 1);
+        const dia = d.getDay();
+        if (dia !== 0 && dia !== 6) c++;
+      }
+      return d;
+    };
+
+    const mostrar = () => {
+      if (mostrado) return;
+      mostrado = true;
+      const cidade = document.getElementById('f-cidade').value.trim();
+      const entrega = somarDiasUteis(new Date(), 5);
+      document.getElementById('popup-data').textContent =
+        entrega.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' });
+      document.getElementById('popup-cidade').textContent = cidade;
+      popup.classList.add('aberto');
+    };
+
+    document.getElementById('popup-fechar').addEventListener('click', () => popup.classList.remove('aberto'));
+
+    if (!valorBloco || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => {
+        if (!e.isIntersecting && e.boundingClientRect.top < 0) {
+          mostrar();
+          io.disconnect();
+        }
+      });
+    }, { threshold: 0 });
+    io.observe(valorBloco);
+  })();
+</script>
 </body>
 </html>

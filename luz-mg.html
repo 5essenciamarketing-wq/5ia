@@ -338,6 +338,8 @@
   /* ===== abertura com porta de container ===== */
   .capa { background: none; perspective: 1600px; overflow: hidden; transition: none; }
   .capa.sai { opacity: 1; pointer-events: auto; }
+  .capa { opacity: 0; transition: opacity .35s ease; }
+  .capa.pronta { opacity: 1; }
   .porta {
     position: absolute; inset: 0;
     background-size: cover; background-position: center;
@@ -954,7 +956,11 @@
     const W = H * ASPECT;
     const geo = new THREE.PlaneGeometry(W / 2, H);
 
-    const textura = new THREE.TextureLoader().load(DOOR_SRC, () => { criarPortas(); layout(); });
+    const textura = new THREE.TextureLoader().load(DOOR_SRC, () => {
+      criarPortas(); layout();
+      requestAnimationFrame(() => capa.classList.add('pronta'));
+    });
+    setTimeout(() => capa.classList.add('pronta'), 4000);
     textura.colorSpace = THREE.SRGBColorSpace;
 
     function metade(i) {

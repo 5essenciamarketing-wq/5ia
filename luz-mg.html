@@ -380,6 +380,10 @@
   body.com-fundo {
     background: linear-gradient(rgba(10, 10, 10, .80), rgba(10, 10, 10, .93)), var(--bg-interior) center / cover fixed no-repeat, var(--bg);
   }
+
+  .valor-bloco { text-align: center; }
+  .valor-grande { font-family: 'Bricolage Grotesque', Figtree, system-ui, sans-serif; font-size: clamp(44px, 13vw, 72px); font-weight: 800; letter-spacing: -.035em; line-height: 1; color: var(--gold); margin: 8px 0 14px; }
+  .valor-cond { color: var(--text); font-size: 15px; line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -473,22 +477,10 @@
       </div>
     </section>
 
-    <section class="glass">
-      <div class="title">Valor do pedido</div>
-      <table>
-        <tbody>
-          <tr>
-            <td>2 containers Dry 6 m (20 ft) de aço, marítimos e usados, com frete até Luz - MG</td>
-            <td class="r">R$ 23.900,00</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="glass destaque-box">
-      <div class="title">Desconto por levar 2</div>
-      <p class="desc-valor">Você economiza R$ 5.100,00</p>
-      <p class="desc-texto">Comprando 2 containers avulsos, com frete, o valor seria R$ 29.000,00. Levando 2, o valor é R$ 23.900,00.</p>
+    <section class="glass destaque-box valor-bloco">
+      <div class="title">Valor total para 2 containers</div>
+      <p class="valor-grande">R$ 23.900,00</p>
+      <p class="valor-cond">Condição: levando 2 containers Dry 6 m, com frete até Luz - MG</p>
     </section>
 
     <section class="glass">
@@ -496,8 +488,9 @@
       <ul>
         <li>2 containers Dry 6 m de aço, marítimos e usados</li>
         <li>Frete até Luz - MG incluso no valor total</li>
-        <li>Condições de pagamento a combinar</li>
-        <li>Validade da proposta a combinar</li>
+        <li>Pagamento na entrega</li>
+        <li>Prazo de 5 dias</li>
+        <li>Munck para descarregamento: contratação separada, não incluso</li>
       </ul>
     </section>
 

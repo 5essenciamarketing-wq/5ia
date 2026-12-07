@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha de Cadastro · Lente em Resina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F5F2; --card:#FFFFFF; --ink:#2B2A28; --muted:#7D766C;
+  --line:#E4DED6; --accent:#8C7A5B; --accent-dark:#6F5F45; --accent-soft:#EFE9DF; --err:#A4483E;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;padding:40px 16px 56px}
+.wrap{max-width:680px;margin:0 auto}
+header{text-align:center;margin-bottom:32px}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:42px;margin:12px 0 6px;line-height:1.1}
+.lead{color:var(--muted);margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;margin-bottom:18px}
+.card h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:23px;margin:0 0 2px}
+.card .sub{color:var(--muted);font-size:13px;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+.full{grid-column:1/-1}
+label,.label{display:block;font-size:13px;font-weight:500;margin-bottom:6px}
+.req{color:var(--accent)}
+input,select,textarea{width:100%;font:inherit;font-size:15px;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+textarea{min-height:80px;resize:vertical}
+.field{min-width:0}
+.msg{display:none;font-size:12px;color:var(--err);margin-top:5px}
+.field.invalid input,.field.invalid select{border-color:var(--err)}
+.field.invalid .msg{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:14px;margin:0;font-weight:400;background:#fff}
+.chip input{width:auto;margin:0;accent-color:var(--accent)}
+.chip:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:var(--muted);cursor:pointer;margin:0}
+.consent input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--accent)}
+.btn{width:100%;margin-top:6px;padding:15px;border:0;border-radius:10px;background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:600;letter-spacing:.02em;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--accent-dark)}
+.btn:disabled{opacity:.6;cursor:default}
+.aviso{display:none;color:var(--err);font-size:13px;margin-top:12px;text-align:center}
+.teste{display:none;background:var(--accent-soft);color:var(--accent-dark);font-size:12px;padding:10px 14px;border-radius:8px;margin-bottom:18px;text-align:center}
+.sucesso{display:none;text-align:center;padding:48px 28px}
+.sucesso h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;font-weight:600;margin:0 0 10px}
+.sucesso p{color:var(--muted);margin:0}
+.rodape{text-align:center;font-size:12px;color:var(--muted);margin-top:24px}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+  h1{font-size:34px}
+  .card{padding:22px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Dra. Daniele Caju · Harmoniziê</div>
+    <h1>Ficha de Cadastro</h1>
+    <p class="lead">Lente em Resina · Agendamento do procedimento</p>
+    <p class="lead" style="font-size:13px;margin-top:6px">CRO/SC 18542</p>
+  </header>
+
+  <div id="teste" class="teste">Modo de teste: os dados ainda não estão sendo enviados.</div>
+
+  <form id="ficha" novalidate>
+
+    <!-- 1. DADOS PESSOAIS -->
+    <section class="card">
+      <h2>Dados pessoais</h2>
+      <p class="sub">Preencha com as informações do seu documento de identificação.</p>
+      <div class="grid">
+        <div class="field full">
+          <label for="nome">Nome completo <span class="req">*</span></label>
+          <input id="nome" name="nome" autocomplete="name" required>
+          <div class="msg">Informe seu nome completo.</div>
+        </div>
+        <div class="field">
+          <label for="nascimento">Data de nascimento <span class="req">*</span></label>
+          <input id="nascimento" name="nascimento" type="date" required>
+          <div class="msg">Informe a data de nascimento.</div>
+        </div>
+        <div class="field">
+          <label for="cpf">CPF <span class="req">*</span></label>
+          <input id="cpf" name="cpf" inputmode="numeric" placeholder="000.000.000-00" autocomplete="off" required>
+          <div class="msg">CPF inválido.</div>
+        </div>
+        <div class="field">
+          <label for="rg">RG <span class="req">*</span></label>
+          <input id="rg" name="rg" autocomplete="off" required>
+          <div class="msg">Informe o RG.</div>
+        </div>
+        <div class="field">
+          <label for="orgao">Órgão emissor</label>
+          <input id="orgao" name="orgao" placeholder="Ex.: SSP/SC">
+        </div>
+        <div class="field">
+          <label for="telefone">Telefone / WhatsApp <span class="req">*</span></label>
+          <input id="telefone" name="telefone" type="tel" inputmode="tel" placeholder="(00) 00000-0000" autocomplete="tel" required>
+          <div class="msg">Telefone inválido.</div>
+        </div>
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email">
+          <div class="msg">E-mail inválido.</div>
+        </div>
+        <div class="field full">
+          <label for="profissao">Profissão</label>
+          <input id="profissao" name="profissao" autocomplete="organization-title">
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ENDEREÇO -->
+    <section class="card">
+      <h2>Endereço</h2>
+      <p class="sub">Ao informar o CEP, o endereço é preenchido automaticamente.</p>
+      <div class="grid">
+        <div class="field">
+          <label for="cep">CEP <span class="req">*</span></label>
+          <input id="cep" name="cep" inputmode="numeric" placeholder="00000-000" autocomplete="postal-code" required>
+          <div class="msg">CEP inválido.</div>
+        </div>
+        <div class="field">
+          <label for="uf">UF <span class="req">*</span></label>
+          <select id="uf" name="uf" autocomplete="address-level1" required>
+            <option value="">Selecione</option>
+            <option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option>
+            <option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option>
+            <option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option>
+            <option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+            <option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option>
+            <option>SE</option><option>TO</option>
+          </select>
+          <div class="msg">Selecione a UF.</div>
+        </div>
+        <div class="field full">
+          <label for="logradouro">Logradouro (rua, avenida) <span class="req">*</span></label>
+          <input id="logradouro" name="logradouro" autocomplete="address-line1" required>
+          <div class="msg">Informe o logradouro.</div>
+        </div>
+        <div class="field">
+          <label for="numero">Número <span class="req">*</span></label>
+          <input id="numero" name="numero" inputmode="numeric" autocomplete="address-line2" required>
+          <div class="msg">Informe o número.</div>
+        </div>
+        <div class="field">
+          <label for="complemento">Complemento</label>
+          <input id="complemento" name="complemento" placeholder="Apto, bloco, casa">
+        </div>
+        <div class="field">
+          <label for="bairro">Bairro <span class="req">*</span></label>
+          <input id="bairro" name="bairro" required>
+          <div class="msg">Informe o bairro.</div>
+        </div>
+        <div class="field">
+          <label for="cidade">Cidade <span class="req">*</span></label>
+          <input id="cidade" name="cidade" autocomplete="address-level2" required>
+          <div class="msg">Informe a cidade.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. AGENDAMENTO -->
+    <section class="card">
+      <h2>Agendamento</h2>
+      <p class="sub">Essas informações nos ajudam a encontrar o melhor horário para você.</p>
+      <div class="grid">
+        <div class="field">
+          <label for="data_preferida">Data preferida</label>
+          <input id="data_preferida" name="data_preferida" type="date">
+        </div>
+        <div class="field">
+          <label for="conheceu">Como conheceu a clínica?</label>
+          <select id="conheceu" name="conheceu">
+            <option value="">Selecione</option>
+            <option>Instagram</option>
+            <option>Facebook</option>
+            <option>Google</option>
+            <option>Indicação</option>
+            <option>Outro</option>
+          </select>
+        </div>
+        <div class="field full">
+          <span class="label">Melhor turno</span>
+          <div class="chips" role="radiogroup" aria-label="Melhor turno">
+            <label class="chip"><input type="radio" name="turno" value="Manhã"> Manhã</label>
+            <label class="chip"><input type="radio" name="turno" value="Tarde"> Tarde</label>
+            <label class="chip"><input type="radio" name="turno" value="Indiferente" checked> Tanto faz</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INFORMAÇÕES DE SAÚDE -->
+    <section class="card">
+      <h2>Informações de saúde</h2>
+      <p class="sub">Estas informações são confidenciais e usadas apenas na avaliação do seu procedimento.</p>
+      <div class="grid">
+        <div class="field full">
+          <label for="alergias">Possui alergias? Quais?</label>
+          <textarea id="alergias" name="alergias" placeholder="Medicamentos, materiais, alimentos ou outros"></textarea>
+        </div>
+        <div class="field full">
+          <label for="medicamentos">Usa algum medicamento de uso contínuo?</label>
+          <textarea id="medicamentos" name="medicamentos" placeholder="Informe o nome e a dose, se souber"></textarea>
+        </div>
+        <div class="field full">
+          <label for="observacoes">Observações ou o que gostaria de melhorar no sorriso</label>
+          <textarea id="observacoes" name="observacoes"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONSENTIMENTO -->
+    <section class="card">
+      <label class="consent">
+        <input type="checkbox" id="consentimento" name="consentimento_marcado">
+        <span>Autorizo o uso dos meus dados pessoais e de saúde exclusivamente para o agendamento e a realização do procedimento, conforme a Lei Geral de Proteção de Dados (LGPD). <span class="req">*</span></span>
+      </label>
+      <div class="aviso" id="aviso-consent">Para continuar, é necessário autorizar o uso dos dados.</div>
+    </section>
+
+    <button type="submit" class="btn" id="enviar">Enviar cadastro</button>
+    <div class="aviso" id="aviso-erro">Não foi possível enviar. Tente novamente.</div>
+
+  </form>
+
+  <section class="card sucesso" id="sucesso">
+    <h2>Cadastro recebido</h2>
+    <p>Obrigada. Nossa equipe entrará em contato pelo WhatsApp para confirmar o seu agendamento.</p>
+  </section>
+
+  <div class="rodape">Dra. Daniele Caju · CRO/SC 18542 · Harmoniziê</div>
+</div>
+
+<script>
+  // URL do Web App do Apps Script (grava no Google Doc "FICHA CADASTRAL")
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxnEEHzFI2_BKP5UXu1h6zhhf9dSIOHrKuL7v9qbq71_pkbB7wZoRnHE0lAjRp4Y_LXpw/exec';
+
+  const form    = document.getElementById('ficha');
+  const btn     = document.getElementById('enviar');
+  const consent = document.getElementById('consentimento');
+  const avisoConsent = document.getElementById('aviso-consent');
+  const avisoErro    = document.getElementById('aviso-erro');
+  const sucesso      = document.getElementById('sucesso');
+
+  if (ENDPOINT.includes('COLE_AQUI')) {
+    document.getElementById('teste').style.display = 'block';
+  }
+
+  // ---------- Máscaras ----------
+  const digits = v => v.replace(/\D/g, '');
+
+  const masks = {
+    cpf: v => digits(v).slice(0, 11)
+      .replace(/(\d{3})(\d)/, '$1.$2')
+      .replace(/(\d{3})(\d)/, '$1.$2')
+      .replace(/(\d{3})(\d{1,2})$/, '$1-$2'),
+    telefone: v => digits(v).slice(0, 11)
+      .replace(/^(\d{2})(\d)/, '($1) $2')
+      .replace(/(\d{4,5})(\d{4})$/, '$1-$2'),
+    cep: v => digits(v).slice(0, 8).replace(/(\d{5})(\d)/, '$1-$2')
+  };
+
+  Object.keys(masks).forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('input', () => { el.value = masks[id](el.value); });
+  });
+
+  // ---------- Validações ----------
+  function cpfValido(c) {
+    const d = digits(c);
+    if (d.length !== 11 || /^(\d)\1+$/.test(d)) return false;
+    for (let t = 9; t < 11; t++) {
+      let s = 0;
+      for (let i = 0; i < t; i++) s += d[i] * (t + 1 - i);
+      const r = ((s * 10) % 11) % 10;
+      if (Number(d[t]) !== r) return false;
+    }
+    return true;
+  }
+
+  function campoValido(el) {
+    const v = el.value.trim();
+    if (el.required && !v) return false;
+    if (!v) return true;
+    switch (el.name) {
+      case 'cpf':      return cpfValido(v);
+      case 'telefone': return digits(v).length >= 10;
+      case 'cep':      return digits(v).length === 8;
+      case 'email':    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      default:         return true;
+    }
+  }
+
+  function marcarCampo(el) {
+    el.closest('.field').classList.toggle('invalid', !campoValido(el));
+  }
+
+  form.querySelectorAll('input[name], select[name], textarea[name]').forEach(el => {
+    el.addEventListener('blur', () => marcarCampo(el));
+  });
+
+  function validarTudo() {
+    let primeiro = null;
+    form.querySelectorAll('.field').forEach(f => {
+      const el = f.querySelector('input, select, textarea');
+      const ok = campoValido(el);
+      f.classList.toggle('invalid', !ok);
+      if (!ok && !primeiro) primeiro = el;
+    });
+    if (primeiro) primeiro.focus();
+    return !primeiro;
+  }
+
+  // ---------- Preenchimento automático pelo CEP (ViaCEP) ----------
+  const cepEl = document.getElementById('cep');
+  cepEl.addEventListener('blur', async () => {
+    const c = digits(cepEl.value);
+    if (c.length !== 8) return;
+    try {
+      const r = await fetch(`https://viacep.com.br/ws/${c}/json/`);
+      const j = await r.json();
+      if (!j.erro) {
+        document.getElementById('logradouro').value = j.logradouro || '';
+        document.getElementById('bairro').value     = j.bairro || '';
+        document.getElementById('cidade').value     = j.localidade || '';
+        document.getElementById('uf').value         = j.uf || '';
+        document.getElementById('numero').focus();
+      }
+    } catch (e) { /* sem conexão: o usuário preenche manualmente */ }
+  });
+
+  // ---------- Envio ----------
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    avisoErro.style.display = 'none';
+
+    const dadosOk = validarTudo();
+    avisoConsent.style.display = consent.checked ? 'none' : 'block';
+    if (!dadosOk || !consent.checked) return;
+
+    const dados = Object.fromEntries(new FormData(form).entries());
+    dados.consentimento = 'Sim';
+    dados.enviadoEm = new Date().toISOString();
+
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+
+    try {
+      if (ENDPOINT.includes('COLE_AQUI')) {
+        console.log('Modo teste — dados do cadastro:', dados);
+      } else {
+        await fetch(ENDPOINT, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(dados)
+        });
+      }
+      form.style.display = 'none';
+      sucesso.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = 'Enviar cadastro';
+      avisoErro.style.display = 'block';
+    }
+  });
+</script>
+</body>
+</html>

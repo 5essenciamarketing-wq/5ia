@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ordem de Serviço</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f2f2f2; margin: 0; padding: 24px; color: #222; }
+  .folha { position: relative; overflow: hidden; max-width: 800px; margin: 0 auto; background: #fff; padding: 36px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+  .conteudo { position: relative; z-index: 1; }
+  .marca-dagua { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 65%; height: auto; opacity: .07; pointer-events: none; z-index: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 2px solid #222; padding-bottom: 16px; margin-bottom: 20px; }
+  header .empresa { flex: 1; }
+  h1 { font-size: 22px; margin: 0 0 6px; letter-spacing: .5px; }
+  .numero { text-align: right; font-size: 14px; width: 220px; }
+  .linha { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  label { font-size: 11px; color: #666; display: block; margin-bottom: 4px; text-transform: uppercase; letter-spacing: .5px; }
+  input, textarea { font: inherit; font-size: 14px; border: 1px solid #ddd; border-radius: 4px; padding: 7px 8px; width: 100%; background: transparent; }
+  textarea { resize: vertical; min-height: 60px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  th { text-align: left; font-size: 11px; color: #666; text-transform: uppercase; letter-spacing: .5px; border-bottom: 1px solid #222; padding: 8px 4px; }
+  th.valor, td.valor { text-align: right; width: 180px; }
+  td { padding: 4px; border-bottom: 1px solid #eee; }
+  td input { border: none; padding: 7px 4px; }
+  td input.val { text-align: right; }
+  .remover { background: none; border: none; color: #b00; cursor: pointer; font-size: 16px; padding: 4px 8px; }
+  .acoes { margin-top: 10px; }
+  .total { display: flex; justify-content: flex-end; align-items: baseline; gap: 16px; margin-top: 18px; padding-top: 12px; border-top: 2px solid #222; }
+  .total span { font-size: 14px; text-transform: uppercase; letter-spacing: .5px; color: #666; }
+  .total strong { font-size: 24px; }
+  .assinaturas { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 60px; }
+  .assinatura { border-top: 1px solid #222; padding-top: 6px; font-size: 13px; text-align: center; }
+  .botoes { display: flex; gap: 8px; justify-content: flex-end; margin-top: 24px; }
+  button { font: inherit; font-size: 14px; padding: 9px 16px; border-radius: 4px; border: 1px solid #222; background: #fff; cursor: pointer; }
+  button.primario { background: #222; color: #fff; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .folha { box-shadow: none; padding: 0; max-width: none; }
+    .no-print { display: none !important; }
+    input, textarea { border: none; padding: 2px 0; }
+    .linha, table { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="folha">
+
+  <svg class="marca-dagua" viewBox="150 20 650 910" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g fill="#1e1e1e">
+      <path d="M787,35 C787,120 775,200 650,230 L280,230 C190,235 170,290 165,325 C160,240 175,140 300,130 L660,130 C760,130 785,80 787,35 Z"/>
+      <path d="M310,330 L650,330 C740,330 787,380 787,440 L787,525 C780,460 750,428 650,428 L440,428 C370,428 318,390 310,330 Z"/>
+      <path d="M165,425 C175,500 240,525 320,525 L510,525 C590,525 640,570 642,623 L300,623 C220,623 165,590 165,520 Z"/>
+      <path d="M787,625 C787,710 775,790 650,822 L280,822 C190,828 170,880 165,918 C160,835 175,735 300,722 L660,722 C760,722 785,672 787,625 Z"/>
+    </g>
+  </svg>
+
+  <div class="conteudo">
+
+  <header>
+    <div class="empresa">
+      <input type="text" id="empresa" value="5essência Marketing" style="font-weight:bold;font-size:16px;">
+      <input type="text" id="empresa-dados" value="Balneário Camboriú - SC" style="font-size:12px;color:#666;margin-top:4px;">
+      <input type="text" id="cnpj" value="CNPJ 60.847.161/0001-47" style="font-size:12px;color:#666;margin-top:2px;">
+    </div>
+    <div class="numero">
+      <h1>ORDEM DE SERVIÇO</h1>
+      <label>Nº</label><input type="text" id="numero" value="001">
+      <label style="margin-top:8px;">Data</label><input type="date" id="data">
+    </div>
+  </header>
+
+  <div class="linha">
+    <div>
+      <label>Cliente</label>
+      <input type="text" id="cliente" value="">
+    </div>
+    <div>
+      <label>CPF / CNPJ</label>
+      <input type="text" id="documento" value="">
+    </div>
+  </div>
+
+  <div class="linha">
+    <div>
+      <label>Período de referência</label>
+      <input type="text" id="periodo" value="">
+    </div>
+    <div>
+      <label>Forma de pagamento</label>
+      <input type="text" id="pagamento" value="PIX">
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Serviço</th>
+        <th class="valor">Valor</th>
+        <th class="no-print" style="width:40px;"></th>
+      </tr>
+    </thead>
+    <tbody id="itens"></tbody>
+  </table>
+  <div class="acoes no-print">
+    <button onclick="addItem()">+ Adicionar serviço</button>
+  </div>
+
+  <div class="total">
+    <span>Total</span>
+    <strong id="total">R$ 0,00</strong>
+  </div>
+
+  <div style="margin-top:20px;">
+    <label>Observações</label>
+    <textarea id="obs"></textarea>
+  </div>
+
+  <div class="assinaturas">
+    <div class="assinatura" id="assinatura-prestador">5essência Marketing<br><small>Prestador do serviço · CNPJ 60.847.161/0001-47</small></div>
+    <div class="assinatura" id="assinatura-cliente">Cliente<br><small>Contratante</small></div>
+  </div>
+
+  <div class="botoes no-print">
+    <button class="primario" onclick="window.print()">Imprimir / Salvar PDF</button>
+  </div>
+
+  </div>
+</div>
+
+<script>
+  const tbody = document.getElementById('itens');
+
+  function addItem(descricao = '', valor = '') {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><input type="text" class="desc" placeholder="Descrição do serviço"></td>
+      <td class="valor"><input type="number" class="val" step="0.01" min="0" placeholder="0,00"></td>
+      <td class="no-print"><button class="remover" title="Remover" onclick="this.closest('tr').remove(); calcular();">✕</button></td>`;
+    tr.querySelector('.desc').value = descricao;
+    tr.querySelector('.val').value = valor;
+    tr.querySelectorAll('input').forEach(i => i.addEventListener('input', calcular));
+    tbody.appendChild(tr);
+    calcular();
+  }
+
+  function calcular() {
+    let total = 0;
+    tbody.querySelectorAll('.val').forEach(i => total += parseFloat(i.value) || 0);
+    document.getElementById('total').textContent =
+      total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  // Data de hoje (horário local)
+  const hoje = new Date();
+  hoje.setMinutes(hoje.getMinutes() - hoje.getTimezoneOffset());
+  document.getElementById('data').value = hoje.toISOString().slice(0, 10);
+
+  // Nome do cliente aparece na linha de assinatura
+  document.getElementById('cliente').addEventListener('input', e => {
+    document.getElementById('assinatura-cliente').innerHTML =
+      (e.target.value || 'Cliente') + '<br><small>Contratante</small>';
+  });
+
+  // Dados vindos do CRM pela URL: ?cliente=Nome&doc=CPF_ou_CNPJ&periodo=Mes/Ano
+  const params = new URLSearchParams(location.search);
+  if (params.get('cliente'))  document.getElementById('cliente').value  = params.get('cliente');
+  if (params.get('doc'))      document.getElementById('documento').value = params.get('doc');
+  if (params.get('periodo'))  document.getElementById('periodo').value  = params.get('periodo');
+  document.getElementById('cliente').dispatchEvent(new Event('input'));
+
+  // Serviços de teste (remova depois)
+  addItem('Gestão de tráfego pago (Meta Ads)', 1500);
+  addItem('Criação de landing page', 1200);
+  addItem('Produção de anúncio em vídeo', 800);
+</script>
+</body>
+</html>
